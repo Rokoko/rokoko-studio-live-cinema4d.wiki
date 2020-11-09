@@ -18,6 +18,11 @@ This plugin lets you stream your animation data from Rokoko Studio directly into
 - Remote control Rokoko Studio from within Cinema 4D
 - Easily retarget motion capture animations
 
+Cinema 4D Demo project including a character already set up for live streaming from Rokoko Studio: 
+https://github.com/Rokoko/Cinema4D-Demo-Project
+
+---
+
 ## Installation
 1. Download the Rokoko Studio Live plugin for Cinema 4D here: TODO
 2. Just like with any other Cinema 4D plugin the downloaded archive needs to be unzipped into Cinema 4D's plugins folder.
