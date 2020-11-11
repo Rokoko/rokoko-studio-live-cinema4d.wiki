@@ -165,7 +165,7 @@ Assume there's an arbitrary character in a scene, one wants to use with Rokoko S
 
   <img src="https://user-images.githubusercontent.com/73877880/98582390-33535b00-22c3-11eb-9f5a-23b0e88539fd.png" height="450"/>
 
-  **Note:** Also it is advised, though not absolutely necessary, to have the hip joint parented by another object. While this may be an arbitrary object, either a Null object or another joint object is recommended.
+  **Note:** Also it is advised, though not absolutely necessary, to have the hip joint parented by another object. While this may be an arbitrary object, either a Null object or another joint object is recommended. Be a bit careful, when parenting the joints under a Null object for example. For example simply pressing Alt-G with the hip selected will result in a wrong placement of the root Null object, as it will be placed near the hip. The parenting root should be on ground (the level the feet are touching, when in T-Pose) at the center of the character in ground plane. An easy way to see this has gone wrong is to check the detected Hip Height in Rokoko tag. If this does not match the heal height of the hip joint, then there's something wrong.
 
   **For SmartGloves:** Make sure that the character's hands and fingers are posed as close as possible to the following pose to get the best possible retargeting of finger animation. All fingers should be straight and the thumb should be rotated 45 degrees away from the other fingers.
 
@@ -174,7 +174,7 @@ Assume there's an arbitrary character in a scene, one wants to use with Rokoko S
 
 2. Assign a Rokoko Tag to the root object the character.
 
-  **Note:** If a character has no explicit root object, but the hip joint serves as a root, one can assign the tag to the hip object. This is not recommended, though, as one will loose certain degrees of freedom. For example the character can no longer be freely positioned and rotated in space, but it will always act upright around world's origin.
+  **Note:** If a character has no explicit root object, but the hip joint serves as a root, one can assign the tag to the hip object. This is not recommended, though, as one will loose certain degrees of freedom. For example the character can no longer be freely positioned and rotated in space, but it will always act upright around world's origin. Please see the note above on parenting the rig in a Null object.
 
 3. Select the new tag, to see its parameters in the Attribute Manager and take a look at the "Mapping" tab.
 4. Click the “Auto Detect Rig” button. Actually this has happened implicitly already, when the tag was assigned (so in this example this click is kind of redundant), but lets assumed you did changes to the rig, after assignment of the tag, then the rig should be re-detected.
