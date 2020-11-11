@@ -19,7 +19,7 @@ This plugin lets you stream your animation data from Rokoko Studio directly into
 - Easily retarget motion capture animations
 
 ## Installation
-1. Download the Rokoko Studio Live plugin for Cinema 4D here: TODO
+1. Download the Rokoko Studio Live plugin for Cinema 4D here: [latest version](https://github.com/rokoko/rokoko-studio-live-cinema4d/releases/latest/download/rokoko-studio-live-cinema4d.zip)
 2. Just like with any other Cinema 4D plugin the downloaded archive needs to be unzipped into Cinema 4D's plugins folder.
 3. Start Cinema 4D (or restart it, if it was already running).
 
