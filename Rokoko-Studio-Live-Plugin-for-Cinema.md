@@ -256,6 +256,8 @@ A possible use case could be to set up a scene with more characters than one has
   - Button "Store Project Clip": Saves the motion data to the file specified and afterwards creates a reference to this Clip in the Project Clips library. The file may still be saved outside the project directory, the differentiation global/project is all about the reference and where this clip is available afterwards (either in all Cinema 4D projects or only the current project).
   - "Use New Clip": If set, all involved tags that referred to live data will be switched to use the new Clip instead.
 
+**Note:** It is recommended to not leave the "Save Recording" dialog open. Especially it can render the dialog dysfunctional, if larger changes are applied to the scene, while it's open. It shouldn't do harm, but for example it may no longer be able to bake, until one closes it and starts a new recording. For various reasons we can unfortunately not prevent scene modification, while the dialog is open. If you should encounter the situation nevertheless, do _not_ panic. For example you can still store the current recording into a clip (before closing the dialog) in order to bake it later.
+
 ---
 
 ## Rokoko Studio Live Manager in Detail
