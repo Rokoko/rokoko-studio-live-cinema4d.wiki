@@ -16,7 +16,7 @@ This plugin lets you stream your animation data from Rokoko Studio directly into
     - Camera data
     - Props data
 - Remote control Rokoko Studio from within Cinema 4D
-- Easily retarget motion capture animations
+- Easily retarget motion capture animations (included rigs come with preconfigured Character Definition tag)
 
 ## Installation
 1. Download the Rokoko Studio Live plugin for Cinema 4D here: [latest version](https://github.com/rokoko/rokoko-studio-live-cinema4d/releases/latest/download/rokoko-studio-live-cinema4d.zip)
@@ -24,7 +24,7 @@ This plugin lets you stream your animation data from Rokoko Studio directly into
 3. Start Cinema 4D (or restart it, if it was already running).
 
 #### Note on step 2:
-In Cinema 4D there are multiple possible locations for the plugins folder, and you can even define custom locations in Preferences. Nowadays, the recommended folder is in Cinema 4D's folder inside an user's home directory. If you have difficulties locating it, there's an easy way to find it from witthin Cinema 4D:
+In Cinema 4D there are multiple possible locations for the plugins folder, and you can even define custom locations in Preferences. Nowadays, the recommended folder is in Cinema 4D's folder inside an user's home directory. If you have difficulties locating it, there's an easy way to find it from within Cinema 4D:
 - Open the Preferences
 - At the bottom there's a button "Open Preferences Folder..."
 - In the opened directory, you should see a folder "plugins". That's it.
@@ -70,6 +70,8 @@ Hopefully your immediate appetite for results is satisfied, lets take a look at 
 ---
 
 ## Introduction
+
+For a introductory video see here: [Rokoko Cinema4D Plugin - mocap livestreaming workflow w Smartgloves, Smartsuit Pro, and Face Capture](https://www.youtube.com/watch?v=T55H9w9LSoY&feature=youtu.be)
 
 ### Plugin Components
 The Rokoko Studio Live plugin consists of two main components: **Rokoko Studio Live Manager** and **Rokoko Tag**.
