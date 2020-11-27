@@ -365,6 +365,10 @@ Again this button provides a contect menu per tag.
 #### Selection
 On the very right hand side of the tags list there are checkboxes to select a subset of tags for the player (plus three buttons at the bottom to (de-)select all tags or invert the current selection). Using the radio buttons next to the "Start Player" button one can opt the Player to involve only those tags selected here.
 
+#### Unassigned to Live
+If Rokoko tags are created from Cinema 4D's menu in Object Manager or via above described "+" the tags have no clip or stream selected at first (exception if an entire scene is created for a clip or a live stream, then of course all tags are set up to match the scene).
+Pressing "Unassigned to Live" will assign the live connection to all tags, which currently have no data assigned. The actor, face or prop will be chosen either by name (e.g. actor's name in either tag's or host object's name) or by index.
+
 
 #### Project Scale
 All offsets in the motion data (this means the hip position for characters and position for props) are being multiplied by Project Scale during playback as well as when baking.
@@ -485,6 +489,35 @@ In Cinema 4D's preferences there's also a page for Rokoko Studio Live. Currently
 
 
 ## Changelog
+
+#### 1.1.20201127
+Changes:
+- Fix: Version number cut in About dialog
+- Fix: Player not starting, if "only clips" selected and no connection to Studio.
+- Fix: Offline player ruined Player pause and scrub bar by constantly dispatching frames (basically constantly overriding user input).
+- Fix: Properly updating the sliders after user input in "Bake" dialog, when baking initiated from tag
+- Fix: Baking: When baking a character with a transformed root object in T-Pose (wrong hip height used)
+- Fix: "Edit Clip" not properly resolving path in local library, if path was relative
+- Fix: "Edit Clip" in global library had potential to "loose" the entry :(
+- Fix: If no data is received from Studio, the active connection caused a significant CPU load. Reason was, it did things in every timeout, it was supposed to do only on first timeout.
+- Fix: In data drop downs, the separator between project and global clips disappeared under certain conditions.
+- Fix: Issues after changing connection/clip parameters (dialogs used and changed the previous data set, leading to issues in the following code)
+- Fix: Issues in clip management (local relative paths not properly resolved, tags not updated (not showing new clip), tags loosing data set reference after move,...). Pretty awkward the number of bugs in this area.
+- Fix: When player stopped, sometimes the viewport did not update (characters were correctly reset, but an event was missing for C4D to update the UI).
+- Added a button to automatically assign tags with no assigned clip/stream to a current live connection.
+- Added warning requester, if user wants to close the "Save recording" dialog without previously baking or saving at least a part of the recording.
+- Added a scrollgroup around list of active tags in Player (to avoid the dialog getting extra wide with too many tags)
+- Tag: Added a warning, if hip height is zero.
+
+#### 1.0.20201112  (note, by mistake this release at first had tag 1.0.20201012)
+Fixes:
+- awkwardly the preferences (the Rokoko Studio Live page in C4D's preferences) were broken for all but the developer (not meant to be as an excuse for the developer)
+
+#### 1.0.20201111  (note, by mistake this release at first had tag 1.0.20201011)
+Fixes:
+- Clip references created in a scene on Windows failed to find the motion data, if scene was loaded on Mac
+- "Create Connected Studio Scene" option is no longer hidden from the menu if disconnected, but instead shown disabled
+- "Save Project with Assets": The plugin tried to convert the live connection (if used by a tag) in the same way as clips
 
 #### 1.0.20201109
 - First version of Rokoko Studio Live for Cinema 4D
