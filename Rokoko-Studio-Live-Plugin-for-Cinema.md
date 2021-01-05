@@ -59,6 +59,9 @@ Therefore we recommend an additional installation step:
    ***[SCREENSHOT OF MACOS SECURITY WARNING MISSING]***
 
 ##### What if above procedure failed?
+
+Please also see: [Establishing a Connection](https://github.com/Rokoko/rokoko-studio-live-cinema4d/wiki/Rokoko-Studio-Live-Plugin-for-Cinema#establishing-a-connection)
+
 Maybe because you do not have an administrator password for the machine you are working on...
 
 In this case it is still possible to work with the plugin, but it comes with a few drawbacks.
@@ -210,6 +213,9 @@ In order to edit the connection settings, Rokoko Studio Live needs to be disconn
 
   <img src="https://user-images.githubusercontent.com/73877880/98579501-07ce7180-22bf-11eb-8c7d-5be9da634cf9.png"/> &nbsp;&nbsp;&nbsp;
   <img src="https://user-images.githubusercontent.com/73877880/98579449-f8e7bf00-22be-11eb-9395-940d7c55e705.png"/>
+
+#### Note for Mac users:
+Please also read [about additional required installation steps on Mac](https://github.com/Rokoko/rokoko-studio-live-cinema4d/wiki/Rokoko-Studio-Live-Plugin-for-Cinema#note-for-mac-users).
 
 ---
 
