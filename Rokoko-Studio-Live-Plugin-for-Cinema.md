@@ -21,6 +21,8 @@ This plugin lets you stream your animation data from Rokoko Studio directly into
 ## Installation
 1. Download the Rokoko Studio Live plugin for Cinema 4D here: [latest version](https://github.com/rokoko/rokoko-studio-live-cinema4d/releases/latest/download/rokoko-studio-live-cinema4d.zip)
 2. Just like with any other Cinema 4D plugin the downloaded archive needs to be unzipped into Cinema 4D's plugins folder.
+
+   **Mac users please see notes below.**
 3. Start Cinema 4D (or restart it, if it was already running).
 
 #### Note on step 2:
@@ -28,6 +30,70 @@ In Cinema 4D there are multiple possible locations for the plugins folder, and y
 - Open the Preferences
 - At the bottom there's a button "Open Preferences Folder..."
 - In the opened directory, you should see a folder "plugins". That's it.
+
+#### Note for Mac users:
+Unfortunately on Mac the installation needs a few extra steps.
+
+Usually the connection to Rokoko Studio works with a compressed data stream (when the default Cinema 4D Live stream setting in Studio is selected).  
+
+Therefore we recommend an additional installation step:
+
+1) Inside the Rokoko Studio Live plugin folder (the one extracted in step 2 above) there is a "lz4_c4d_mac_20201215.zip" archive. Extract its content into the following folder:
+
+   `~/Library/Preferences/MAXON/{cinemaversion}/python37/libs`
+
+2) Start Cinema 4D (or restart it, if it's currently running). Cinema 4D will pop up a security warning.
+
+   ***[SCREENSHOT OF MACOS SECURITY WARNING MISSING]***
+
+3) Choose to open nevertheless ***[CORRECT WORDING IN MACOS REQUESTER NEEDED]***.
+
+4) Open MacOS Preferences. In "Security & Privacy General" unblock the LZ4 module ***[CORRECT NAME FROM MACOS DIALOG NEEDED]*** (administrator password needed).
+
+   ***[SCREENSHOT OF MACOS UNBLOCK OPTION IN SECURITY & PRIVACY SETTINGS]***
+
+5) Restart Cinema 4D.
+
+   MacOS may pop up a security warning once again (hopefully last time), again choose to open nevertheless ***[CORRECT WORDING IN MACOS REQUESTER NEEDED]***.
+
+   ***[SCREENSHOT OF MACOS SECURITY WARNING MISSING]***
+
+##### What if above procedure failed?
+Maybe because you do not have an administrator password for the machine you are working on...
+
+In this case it is still possible to work with the plugin, but it comes with a few drawbacks.
+
+1) The Rokoko Studio Live connection needs to be set up differently.
+   1) Do *not* enable the default Cinema 4D live stream in Rokoko Studio.
+   2) Instead enable the Custom Connection.
+
+      <img src="https://user-images.githubusercontent.com/73877880/103666516-06df5680-4f75-11eb-8ee6-ab435fbd8d29.png"/>
+
+   3) Click the cogwheel in the upper left corner to configure the custom connection:
+
+      <img src="https://user-images.githubusercontent.com/73877880/103666606-20809e00-4f75-11eb-81d2-c24dab6ea324.png"/>
+
+   4) Click the small "down arrow" to unfold the advanced options:
+
+      <img src="https://user-images.githubusercontent.com/73877880/103666627-28404280-4f75-11eb-932d-944046367be0.png"/>
+
+   5) Set the data format to "JSON v3" (*not* "JSON v3 LZ4").
+
+   In general Cinema 4D will pop up a warning, if the connection is wrongly configured.
+
+   ***[SCREENSHOTS OF WARNING DUE TO WRONG CONNECTION CONFIG]***
+
+2) *A word of warning:*
+
+  Clips stored in the clip libraries are **not** compatible between versions of the plugin working with and without compression.
+
+#### Note 2 for Mac users:
+What is this "Low UDP paket size" warning, you get on startup?
+
+***[SCREENSHOT OF WARNING MISSING]***
+
+Rokoko Studio sends motion data in frames, which vary in size based on the number of actors and props present in a scene. 
+By default in MacOS is UDP Paket Size (basically the maximum size of a frame that can be received) is quite small, which may lead issues with larger scenes (multiple actors/props). Therefore we recommend to increase the UDP Paket Size by executing the provided command in a terminal (adminstrator password required).
 
 ---
 
