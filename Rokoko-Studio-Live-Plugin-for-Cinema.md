@@ -88,7 +88,7 @@ In this case it is still possible to work with the plugin, but it comes with a f
 
 2) *A word of warning:*
 
-  Clips stored in the clip libraries are **not** compatible between versions of the plugin working with and without compression.
+   Clips stored in the clip libraries are **not** compatible between versions of the plugin working with and without compression.
 
 #### Note 2 for Mac users:
 What is this "Low UDP paket size" warning, you get on startup?
