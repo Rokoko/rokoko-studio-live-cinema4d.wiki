@@ -84,7 +84,7 @@ In this case it is still possible to work with the plugin, but it comes with a f
 
    In general Cinema 4D will pop up a warning, if the connection is wrongly configured.
 
-   ***[SCREENSHOTS OF WARNING DUE TO WRONG CONNECTION CONFIG]***
+   <img width="265" alt="Screenshot 2021-01-14 at 12 34 26" src="https://user-images.githubusercontent.com/673518/104585777-da0dfc00-5664-11eb-82f3-7114feef498c.png">
 
 2) *A word of warning:*
 
@@ -93,7 +93,7 @@ In this case it is still possible to work with the plugin, but it comes with a f
 #### Note 2 for Mac users:
 What is this "Low UDP paket size" warning, you get on startup?
 
-***[SCREENSHOT OF WARNING MISSING]***
+<img width="265" alt="Screenshot 2021-01-14 at 12 37 49" src="https://user-images.githubusercontent.com/673518/104586118-51dc2680-5665-11eb-8091-378d7023a549.png">
 
 Rokoko Studio sends motion data in frames, which vary in size based on the number of actors and props present in a scene. 
 By default in MacOS is UDP Paket Size (basically the maximum size of a frame that can be received) is quite small, which may lead issues with larger scenes (multiple actors/props). Therefore we recommend to increase the UDP Paket Size by executing the provided command in a terminal (adminstrator password required).
