@@ -38,7 +38,7 @@ Usually the connection to Rokoko Studio works with a compressed data stream (whe
 
 Therefore we recommend an additional installation step:
 
-1) Inside the Rokoko Studio Live plugin folder (the one extracted in step 2 above) there is a *"lz4_c4d_mac_20201215.zip"* ZIP archive. Extract its content into the following folder:
+1) Inside the Rokoko Studio Live plugin folder (the one extracted in step 2 above) there is a `lz4_c4d_mac_20201215.zip` ZIP archive. Extract its content into the following folder:
 
    `~/Library/Preferences/MAXON/{cinemaversion}/python37/libs`
 
