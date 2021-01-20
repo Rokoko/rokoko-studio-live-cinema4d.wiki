@@ -22,7 +22,7 @@ This plugin lets you stream your animation data from Rokoko Studio directly into
 1. Download the Rokoko Studio Live plugin for Cinema 4D here: [latest version](https://github.com/rokoko/rokoko-studio-live-cinema4d/releases/latest/download/rokoko-studio-live-cinema4d.zip)
 2. Just like with any other Cinema 4D plugin the downloaded archive needs to be unzipped into Cinema 4D's plugins folder.
 
-   **Mac users please see notes below.**
+   **Mac users please see [Notes for Mac Users](https://github.com/Rokoko/rokoko-studio-live-cinema4d/wiki/Rokoko-Studio-Live-Plugin-for-Cinema#note-for-mac-users).**
 3. Start Cinema 4D (or restart it, if it was already running).
 
 #### Note on step 2:
@@ -38,33 +38,48 @@ Usually the connection to Rokoko Studio works with a compressed data stream (whe
 
 Therefore we recommend an additional installation step:
 
-1) Inside the Rokoko Studio Live plugin folder (the one extracted in step 2 above) there is a "lz4_c4d_mac_20201215.zip" archive. Extract its content into the following folder:
+1) Inside the Rokoko Studio Live plugin folder (the one extracted in step 2 above) there is a *"lz4_c4d_mac_20201215.zip"* ZIP archive. Extract its content into the following folder:
 
    `~/Library/Preferences/MAXON/{cinemaversion}/python37/libs`
 
-2) Start Cinema 4D (or restart it, if it's currently running). Cinema 4D will pop up a security warning.
+   ***Please make sure, the resulting directory structure looks exactly like so:***
 
-   ***[SCREENSHOT OF MACOS SECURITY WARNING MISSING]***
+   <img src="https://user-images.githubusercontent.com/73877880/105193908-5444f180-5b39-11eb-8b7b-5a229c67ac70.png"/>
 
-3) Choose to open nevertheless ***[CORRECT WORDING IN MACOS REQUESTER NEEDED]***.
+2) Start Cinema 4D (or restart it, if it's currently running).
 
-4) Open MacOS Preferences. In "Security & Privacy General" unblock the LZ4 module ***[CORRECT NAME FROM MACOS DIALOG NEEDED]*** (administrator password needed).
+3) Following security warning will pop up four times(!). *Please press "Cancel" on all of these.*
 
-   ***[SCREENSHOT OF MACOS UNBLOCK OPTION IN SECURITY & PRIVACY SETTINGS]***
+   <img src="https://user-images.githubusercontent.com/73877880/105192527-7c802080-5b38-11eb-9420-e2f89f980c4a.png"/>
 
-5) Restart Cinema 4D.
+4) The Rokoko Studio Live plugin will pop up a warning about the compression module missing. This is the issue we are currently solving with this procedure. For now, simply press "Cancel".
 
-   MacOS may pop up a security warning once again (hopefully last time), again choose to open nevertheless ***[CORRECT WORDING IN MACOS REQUESTER NEEDED]***.
+   <img width="265" src="https://user-images.githubusercontent.com/673518/104585777-da0dfc00-5664-11eb-82f3-7114feef498c.png">
 
-   ***[SCREENSHOT OF MACOS SECURITY WARNING MISSING]***
+5) The Rokoko Studio Live plugin may pop up another warning about "Low UDP paket size". Please read more about this [here](https://github.com/Rokoko/rokoko-studio-live-cinema4d/wiki/Rokoko-Studio-Live-Plugin-for-Cinema#note-2-for-mac-users). Press "Cancel".
+
+   <img width="265" src="https://user-images.githubusercontent.com/673518/104586118-51dc2680-5665-11eb-8091-378d7023a549.png">
+
+6) Open MacOS Preferences. In "Security & Privacy General" unblock the LZ4 module by pressing "Allow Anyway".
+
+   <img src="https://user-images.githubusercontent.com/73877880/105192736-a1749380-5b38-11eb-826e-cbe18e69803c.png"/>
+
+7) Restart Cinema 4D.
+
+8) MacOS pops up another security warning once again (hopefully last time). Please, choose to open nevertheless by pressing "Open".
+
+   <img src="https://user-images.githubusercontent.com/73877880/105193465-d254c880-5b38-11eb-9647-0d5b7a944b89.png"/>
+
 
 ##### What if above procedure failed?
 
+For whatever reason this may be the case, maybe because you do not have an administrator password for the machine you are working on...
+In this case it is still possible to work with the plugin, but it comes with a few drawbacks.
+
 Please also see: [Establishing a Connection](https://github.com/Rokoko/rokoko-studio-live-cinema4d/wiki/Rokoko-Studio-Live-Plugin-for-Cinema#establishing-a-connection)
 
-Maybe because you do not have an administrator password for the machine you are working on...
 
-In this case it is still possible to work with the plugin, but it comes with a few drawbacks.
+
 
 1) The Rokoko Studio Live connection needs to be set up differently.
    1) Do *not* enable the default Cinema 4D live stream in Rokoko Studio.
