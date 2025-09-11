@@ -56,7 +56,7 @@ Therefore we recommend an additional installation step:
 
    <img width="265" src="https://user-images.githubusercontent.com/673518/104585777-da0dfc00-5664-11eb-82f3-7114feef498c.png">
 
-5) The Rokoko Studio Live plugin may pop up another warning about "Low UDP paket size". Please read more about this [here](https://github.com/Rokoko/rokoko-studio-live-cinema4d/wiki/Rokoko-Studio-Live-Plugin-for-Cinema#note-2-for-mac-users). Press "Cancel".
+5) The Rokoko Studio Live plugin may pop up another warning about "Low UDP packet size". Please read more about this [here](https://github.com/Rokoko/rokoko-studio-live-cinema4d/wiki/Rokoko-Studio-Live-Plugin-for-Cinema#note-2-for-mac-users). Press "Cancel".
 
    <img width="265" src="https://user-images.githubusercontent.com/673518/104586118-51dc2680-5665-11eb-8091-378d7023a549.png">
 
@@ -106,12 +106,12 @@ Please also see: [Establishing a Connection](https://github.com/Rokoko/rokoko-st
    Clips stored in the clip libraries are **not** compatible between versions of the plugin working with and without compression.
 
 #### Note 2 for Mac users:
-What is this "Low UDP paket size" warning, you get on startup?
+What is this "Low UDP packet size" warning, you get on startup?
 
 <img width="265" alt="Screenshot 2021-01-14 at 12 37 49" src="https://user-images.githubusercontent.com/673518/104586118-51dc2680-5665-11eb-8091-378d7023a549.png">
 
 Rokoko Studio sends motion data in frames, which vary in size based on the number of actors and props present in a scene. 
-By default in MacOS is UDP Paket Size (basically the maximum size of a frame that can be received) is quite small, which may lead issues with larger scenes (multiple actors/props). Therefore we recommend to increase the UDP Paket Size by executing the provided command in a terminal (adminstrator password required).
+By default in MacOS is UDP Paket Size (basically the maximum size of a frame that can be received) is quite small, which may lead issues with larger scenes (multiple actors/props). Therefore we recommend to increase the UDP Paket Size by executing the provided command in a terminal (administrator password required).
 
 ---
 
@@ -162,7 +162,7 @@ The Rokoko Studio Live plugin consists of two main components: **Rokoko Studio L
 
 #### Overview of Rokoko Studio Live Manager
 
-<img src="https://user-images.githubusercontent.com/73877880/98577899-e40a2c00-22bc-11eb-9eef-aa2dd112c751.png" width="40%"/>
+<img width="646" height="514" alt="rokoko_manager_default_v_1_3" src="https://github.com/user-attachments/assets/f17be602-d205-419a-b73d-60992634039d" />
 
 The Rokoko Studio Live Manager is basically your central point to control almost everything Rokoko Studio Live related, that's going on in your scene.
 
@@ -200,8 +200,8 @@ Note: As also joints or objects with PoseMorph tags could be used as Props, you 
 
 Depending on its type the Rokoko Tag offers a bunch of options grouped into four tabs.
 - Tag Properties: The main group, where you can select the data assigned to this tag.
-- Control: Here are means to play the assigned data, have a character return tto T-Pose or bake motion data into keyframes.
-- Mapping: This tab is only available for tags of type Actor or Face. It offers means to auto-detect, map/retarget and manually change joints and face poses, to store and fine tune the T-Pose and also manage (store and apply) presets of thew mapping tables.
+- Control: Here are means to play the assigned data, have a character return to T-Pose or bake motion data into keyframes.
+- Mapping: This tab is only available for tags of type Actor or Face. It offers means to auto-detect, map/retarget and manually change joints and face poses, to store and fine tune the T-Pose and also manage (store and apply) presets of the mapping tables.
 - Info: Displays some meta data of an actor, face or prop (for example its name and color). A possible use-case could be to setup an Xpresso tag to automatically have a label with the name of an actor.
 
 ---
@@ -271,13 +271,13 @@ Assume there's an arbitrary character in a scene, one wants to use with Rokoko S
 
   Possible issues to look out for:
   - Undetected body parts, the joint link is empty
-  - Missdetected body parts, a wrong joint got assigned to a certain body part
+  - Mis-detected body parts, a wrong joint got assigned to a certain body part
 
   Such issues can be easily corrected, simply by dragging the correct joints from the Object Manager into their respective slots in the Mapping table.
 
-6. After all joints have been correctly assigned, press "Set as T-Pose". Again, if the tag gets created on a character which is already in T-Pose, this click is not needed, as it happens implictly, when the tag gets assigned.
+6. After all joints have been correctly assigned, press "Set as T-Pose". Again, if the tag gets created on a character which is already in T-Pose, this click is not needed, as it happens implicitly, when the tag gets assigned.
 7. Finally choose the motion data to be used for this character (either in the tag's "Properties" tab in Attribute Manager or using the "Tags" tab in Rokoko Manager).
-8. Done! You are now ready to play motion data with this character, which can then be saved ito clips or baked into keyframes.
+8. Done! You are now ready to play motion data with this character, which can then be saved into clips or baked into keyframes.
 
   <img src="https://user-images.githubusercontent.com/73877880/98613012-ba212b80-22f5-11eb-84f1-12992260f73d.gif"/>
 
@@ -288,7 +288,7 @@ Assume there's an arbitrary character in a scene, one wants to use with Rokoko S
   - Differences in workflow:
     - Obviously a face needs no T-Pose
     - Step 4: The button is labeled "Auto Detect Poses"
-    - Step 5: Unfotunately Poses can not be dragged from a PoseMorph tag into the Mapping table. Instead one has to enter the Pose names manually.
+    - Step 5: Unfortunately Poses can not be dragged from a PoseMorph tag into the Mapping table. Instead one has to enter the Pose names manually.
     - Step 6 doesn't apply
 - For Props: Apply a Rokoko Tag to a prop object
   - Differences in workflow:
@@ -314,31 +314,32 @@ So far this documentation talked a lot about setting up a connection and prepari
 8. By closing this dialog, the buffer with the recorded motion data gets flushed.
 
 ### Live Data and Clips
-In order to fully understand all options in the Save Recording dialog, we need to quickly explain Clips. So far all examples above more or less implicitly assumed Studio streaming motion data to Cinema 4D, which is then used to animate a character. But this is only part of the truth, because actually one can always decide to not just play the motion data and bake it into keyframes, but also to save the motion data to a file. This is called a Clip. Clips can be stored anywhere on disc. Inside Cinema 4D the reference to such Clips can be stored either globally (Global Clips, meaning one can use these in every project in Cinema 4D) or just the current document/project (Project Clips). This is also the reason for the two tabs "Global Clips" and "Project Clips" in Rokoko Manager, that were skipped so far in this documentation and will be described a bit further down below. The point is, when settting up a scene and assigning data to tthe Rokoko Tags, one can not only choose live data, but also from all Clips available in a project (so all Global Clips plus the Project Clips). One can freely mix these. One character may be driven by actual live data from Studio, while two others have clips assigned.
+In order to fully understand all options in the Save Recording dialog, we need to quickly explain Clips. So far all examples above more or less implicitly assumed Studio streaming motion data to Cinema 4D, which is then used to animate a character. But this is only part of the truth, because actually one can always decide to not just play the motion data and bake it into keyframes, but also to save the motion data to a file. This is called a Clip. Clips can be stored anywhere on disc. Inside Cinema 4D the reference to such Clips can be stored either globally (Global Clips, meaning one can use these in every project in Cinema 4D) or just the current document/project (Project Clips). This is also the reason for the two tabs "Global Clips" and "Project Clips" in Rokoko Manager, that were skipped so far in this documentation and will be described a bit further down below. The point is, when setting up a scene and assigning data to the Rokoko Tags, one can not only choose live data, but also from all Clips available in a project (so all Global Clips plus the Project Clips). One can freely mix these. One character may be driven by actual live data from Studio, while two others have clips assigned.
 
 A possible use case could be to set up a scene with more characters than one has Smartsuits available. In a first take one would only record live data and save this into a Clip. Now, you assign this recorded Clip to the fist set of characters and set a second set of characters to use live data. Now, when recording you can actually see the first set of characters performing the motion of the first take, while the second set of characters reflects the live performance.
 
 
 ### The Save Recording Dialog
-<img src="https://user-images.githubusercontent.com/73877880/98611011-50068780-22f1-11eb-88aa-d7c522cd7597.png" height="400"/>
+<img width="610" height="386" alt="save_recording_v_1_3" src="https://github.com/user-attachments/assets/b051cdf9-7c27-446c-ab8d-c516f82430c7" />
 
 - With the two sliders on top ('First Frame" and 'Last Frame') one can interactively tweak the beginning and the end of the recording. Baking and saving only happens in the range from first to last frame specified here.
 - The "Bake Keyframes" section offers a bunch of parameters to influence the process of keyframe creation.
   - "Timing": Options are "Studio Time" and "By Frame".
-    - "Studio Time" means the keyframes will be positioned in time based on the timing information contained in Studio's data stream. It's also taking into acount the frame rate configured for the project in Cinema 4D. This will result in the same timing as in Studio. E.g. if two frames are a second apart in Studio, they will also be a second apart in Cinema 4D.
+    - "Studio Time" means the keyframes will be positioned in time based on the timing information contained in Studio's data stream. It's also taking into account the frame rate configured for the project in Cinema 4D. This will result in the same timing as in Studio. E.g. if two frames are a second apart in Studio, they will also be a second apart in Cinema 4D.
     - "By Frame" actually ignores the timing completely. Keyframes will be created on a per frame basis. The keyframes for each frame in the motion data will be created on consecutive frames in the Cinema 4D project.
   - "Skip Frames": Here one has various (frankly speaking quite simple) options to reduce the amount of keyframes being created. Either by directly skipping every n'th frame of the motion data or by specifying FPS (which actually is more a KPS, keyframes per second).
   - "Length": This option decides, what happens if the motion data is longer than the currently set project length inside of Cinema 4D.
     - "Extend Project's End Time": The maximum time of the project inside Cinema 4D will be increased to the last baked keyframe.
     - "Stop at Project's End Time": The baking will stop, when the end of Cinema 4D's project is reached.
     - "Ignore": All keyframes will be baked ignoring the end of the project in Cinema 4D. This may result in keyframes located after the end of the project. In Cinema 4D this imposes no issues, one can manually adjust the project end time later manually.
-  - "Create New Take": When checked, a new Take will be created and the keyframes will be baked into this new Take. Otherwise the keyframes will be created in the current Take (which may also be the ever existing Main Take, if one is not interested in Takes at all.
+  - "Create New Take" (up to plugin version 1.2): When checked, a new Take will be created and the keyframes will be baked into this new Take. Otherwise the keyframes will be created in the current Take (which may also be the ever existing Main Take, if one is not interested in Takes at all.
+  - "Target Take" (plugin version 1.3+): Choose the Take to bake the keyframes into. Either "Create New Take", "Use Active Take" or "Use Main Take".
   - "Activate New Take": When checked and baking is finished, the new Take will be made the active/current Take.
-  - "Wipe Existing Animation": When checked, any keyframes existing in the Take to be baked into will be deleted prior to baking. Of course this only applies to objects and curves (position and rotation) being in control of the plugin. As keyframes can also be inherited from other Takes, this option also applies, when a new Take gets created. In tthis case it means, any keyframes the new Take inherited from the Main Take would be wiped prior to baking.
+  - "Wipe Existing Animation": When checked, any keyframes existing in the Take to be baked into will be deleted prior to baking. Of course this only applies to objects and curves (position and rotation) being in control of the plugin. As keyframes can also be inherited from other Takes, this option also applies, when a new Take gets created. In this case it means, any keyframes the new Take inherited from the Main Take would be wiped prior to baking.
   - "Advance Current Frame": If checked, the current frame of the project will be set after the last baked keyframe. This may be useful to for example "stamp" a motion clip multiple times into a project.
   - "Include File Clips": If set, the baking will not only create keyframes for the just recorded live data, but also for all other characters that have been involved and were fed by data from Clips.
   - Button "Bake Keyframes at 0": Pressing this button will start the actual baking process, beginning at Cinema 4D's frame zero.
-  - Button "Bake Keyframes at Current": Same as "Baking Keyframes at 0", but the first keyframe will be created at the current frame. Useful in conjuction with "Advance Current Frame" to consecutively bake a recording multiple times.
+  - Button "Bake Keyframes at Current": Same as "Baking Keyframes at 0", but the first keyframe will be created at the current frame. Useful in conjunction with "Advance Current Frame" to consecutively bake a recording multiple times.
 - The "Save Clip to File" section offers a bunch of parameters to influence the process of keyframe creation.
   - Choose a "Name" and a filepath ("Path") for the Clip.
   - Button "Store Global Clip": Saves the motion data to the file specified and afterwards creates a reference to this Clip in the Global Clips library.
@@ -406,7 +407,7 @@ In the "Edit Connection" dialog is divided into two sections "Live Connection" a
   - "Key": The Command API key, that is displayed in Studio for the Command API connection.
 
 #### Create Scene
-When connected, clicking the "..." button left of the connection pops up a menu, which offers this "Create Scene" option. This is identical to the "Create Studio Scene" option in the popup menu on the Tags tab. It will insert Rokoko Newton chracters and Null objects (for props) needed for the currently streamed motion data from Studio. All tags already configured, so you can press "Start Player" immediately after.
+When connected, clicking the "..." button left of the connection pops up a menu, which offers this "Create Scene" option. This is identical to the "Create Studio Scene" option in the popup menu on the Tags tab. It will insert Rokoko Newton characters and Null objects (for props) needed for the currently streamed motion data from Studio. All tags already configured, so you can press "Start Player" immediately after.
 
 
 ### Global Clips
@@ -442,11 +443,11 @@ For each tag its icon (reflecting its type) and name, its parent object and obje
 Pressing the "+" button pops up a menu to insert premade and fully configured characters (namely Rokoko Newton) or Props to the scene. All that's left to do is assign data, when "Creating Connected Studio Scene" not even this.
 
 #### The ... Buttons
-Again this button provides a contect menu per tag.
+Again this button provides a context menu per tag.
 - "Play": Start the player for just this single tag
 - "Go to T-Pose": Command the controlled character back to T-Pose
-- "Show Tag in Attribute Manager": Exactly this, the parameters of the tag will be shown in Atttribute Manager. Similar to selecting the tag in Object Manager.
-- "Show Object in Attribute Manager": The parameters of the parenting object will be shown in Atttribute Manager. Similar to selecting the object in Object Manager.
+- "Show Tag in Attribute Manager": Exactly this, the parameters of the tag will be shown in Attribute Manager. Similar to selecting the tag in Object Manager.
+- "Show Object in Attribute Manager": The parameters of the parenting object will be shown in Attribute Manager. Similar to selecting the object in Object Manager.
 - "Delete Tag": Deletes the tag from the scene. Really only the tag, the parenting object will not be deleted.
 
 #### Selection
@@ -465,15 +466,15 @@ All offsets in the motion data (this means the hip position for characters and p
 The Player is the main component to review motion data in a scene. This is regardless of any actual data stream actually being transmitted by Studio or just Clip data being assigned to Rokoko Tags.
 
 #### Start/Stop Player
-The moment this button gets pressed, Rokoko Studio Live will start playing any data assigned in the Rokoko Tags. Via the radio buttons right of this button, one can decide to include "All" Rokoko Tags, only those selected in the Tags tab or only those tags set to "Live" or "Clip" data. The live motion data gets buffered (indicated by the moving "Buffering" bar). One can use the buttons to pause the playback (the buffering continues in background), jump to the first or last frame. The slider allows to scrub through the buffered data for review purposes. One can even decide to start playing from the currently selected frame asyncronously to a live connection. And of course one can also resynchonize with Studio, displaying the currently incoming live data.
+The moment this button gets pressed, Rokoko Studio Live will start playing any data assigned in the Rokoko Tags. Via the radio buttons right of this button, one can decide to include "All" Rokoko Tags, only those selected in the Tags tab or only those tags set to "Live" or "Clip" data. The live motion data gets buffered (indicated by the moving "Buffering" bar). One can use the buttons to pause the playback (the buffering continues in background), jump to the first or last frame. The slider allows to scrub through the buffered data for review purposes. One can even decide to start playing from the currently selected frame asynchronously to a live connection. And of course one can also resynchronize with Studio, displaying the currently incoming live data.
 
 Pressing the button a second time ("Stop Player") flushes the data buffer and exits the Player.
 
 #### Start Recording / Save Recording...
 The moment "Start Recording" gets pressed, the live data buffer gets flushed and buffering starts from scratch. The button label changes to "Save Recording...". The functionality has already been described above.
 
-#### Aninmate Document
-Acivating this checkbox will animate all keyframed animation existing in a scene in parallel to playing back data assigned to Rokoko Tags.
+#### Animate Document
+Activating this checkbox will animate all keyframed animation existing in a scene in parallel to playing back data assigned to Rokoko Tags.
 
 #### Playback Rate
 It is quite easy to setup scenes inside of Cinema 4D, which will be too complex to playback incoming live motion data. In this case the Player will drop frames. It needs to be stressed, this means really only the Player, the buffering in background is designed to keep up with Studio and should not miss frames under normal conditions. So the actual motion data recording is not affected by this and can be baked completely later on. But in such a situation, the loss of frames happens arbitrarily (meaning it's not dropping every second frame or so, but maybe a bunch of frames now and then later again another bunch of frames), resulting in a uneven looking playback. By lowering the Playback Rate with this parameter one can force the player to "willingly" drop frames (for example to only use every second or even every fourth frame) for playback, resulting in a stuttering but more even playback.
@@ -511,7 +512,7 @@ Note: As also joints or objects with PoseMorph tags could be used as Props, you 
 
 - "Type": The type of the tag. It is automatically detected, when a tag is assigned. But it can be changed manually, because one may to decide to have a joint (which would lead the detection to select type Actor) behave as a Prop.
 - "Stream/Clips": Offers all data sources available for a tag of the set type. This means Live data, if Rokoko Studio Live is connected, all Clips from the Global Clip library and all Clips from the Project Clip library.
-- "Actors"/"Faces"/"Props": Assign an actor, face or prop from those available in the selected "Stream/Clip". One can decide to reference the actor, face or prop either by index or by name. This has consequences, when the Stream/Clip gets changed (or in case of a Live connection, the content of the transmitted stream changes). An example: Assume one of the demo scenes loaded in Studio and being streamed to Cinema 4D. The scene contains three Actors: #0 - "Mr. Orange", #1 - "Mr. White" and #2 - "Mr. Pink". If the tag now is set to "Mr. Pink (#2)" and a different scene gets loaded in Studio, only containing one actor, who is also named "Mr. Pink", the tag will atumatically use this actor. If on the other hand "Mr. Pink" was referenced by its index #2, then the tag would show "Not available", when the new scene gets loaded.
+- "Actors"/"Faces"/"Props": Assign an actor, face or prop from those available in the selected "Stream/Clip". One can decide to reference the actor, face or prop either by index or by name. This has consequences, when the Stream/Clip gets changed (or in case of a Live connection, the content of the transmitted stream changes). An example: Assume one of the demo scenes loaded in Studio and being streamed to Cinema 4D. The scene contains three Actors: #0 - "Mr. Orange", #1 - "Mr. White" and #2 - "Mr. Pink". If the tag now is set to "Mr. Pink (#2)" and a different scene gets loaded in Studio, only containing one actor, who is also named "Mr. Pink", the tag will automatically use this actor. If on the other hand "Mr. Pink" was referenced by its index #2, then the tag would show "Not available", when the new scene gets loaded.
 
 #### First Frame / Last Frame
 These sliders offer means to further tweak the beginning and the end of a clip after it has been saved. These settings will be used by the Player as well as the Baking process. For example by setting the First Frame to ten, everything behaves as if the first ten frames had not been recorded.
@@ -521,7 +522,7 @@ These sliders offer means to further tweak the beginning and the end of a clip a
   <img src="https://user-images.githubusercontent.com/73877880/98611777-e6877880-22f2-11eb-9cc4-e7bf5baee2f5.png"/>
 
 - "Play": Starts the Player just for this tag.
-- "Go to T-Pose": (only available for tags with type Actor) Commands the contrlled character rig back to T-Pose (the one stored by "Set as T-Pose").
+- "Go to T-Pose": (only available for tags with type Actor) Commands the controlled character rig back to T-Pose (the one stored by "Set as T-Pose").
 - "Bake Keyframes...": If a Clip is selected as data source, its data can be baked into keyframes. It's the same dialog and functionality as described above as the "Save Recording Dialog" (only without the saving options, the clip is already saved).
 - "Open Rokoko Studio Live": Opens the Rokoko Studio Live Manager dialog.
 
@@ -536,7 +537,7 @@ This tab is available only for tags of type Actor or Face.
 
 "Auto Detect Rig": This already happens automatically, when the tag is assigned to an object. This button is only needed, if the rig was changed after the tag has been assigned. In order to fill the table below, the tag will try to map the joints of a rig to their body parts based on some naming conventions. Afterwards the detection result should be reviewed in the table below. In case of body parts not being found at all or body parts being assigned to wrong joints, this can be easily fixed afterwards by dragging the correct joints from Object Manager into the table.
 "Set as T-Pose": Stores the current position of a character as its T-Pose. This happens automatically after rig detection, when a tag is assigned to a character rig. Additionally this happens automatically, when changing the body part/joint mapping in any way. So it shouldn't be needed that frequently. Nevertheless, if one changes the T-Pose of a character (or even forgot to have the character in T-Pose in the beginning), then one needs store the T-Pose manually using this button.
-"Hip Height": Part of the rig detection is to determine the hip height of the character rig. This can be adjusted manually, for example to compensate a character floating a few centimeters above the ground due to a maybe "slighly off" T-Pose.
+"Hip Height": Part of the rig detection is to determine the hip height of the character rig. This can be adjusted manually, for example to compensate a character floating a few centimeters above the ground due to a maybe "slightly off" T-Pose.
 
 #### Mapping Tab Face
 
@@ -545,14 +546,14 @@ This tab is available only for tags of type Actor or Face.
 This is basically the same as the Mapping Tab for actors. Only, it doesn't map joints to body parts, but facial morphs to Cinema 4D's PoseMorphs. Unfortunately the poses of a PoseMorph tag can not be dragged into the mapping table to correct any detect errors, but the Pose Morph names need to be entered manually.
 
 ### Mapping Presets
-Both Actors and Faces can store a given Mapping setup (for an Actor the names of the joint objects, for a Face the names of the PoseMorphs). When pressing the button "Save Preset..." one gets asked for a name for the preset and that's it. Via the "Presets..." button, a preset can be apllied, renamed or deleted. So if you spent the effort of correcting a complete mapping table (maybe because the rig objects are not named in English and therefore auto detection failed completely), it's maybe a good idea to save the result as a preset for later use.
+Both Actors and Faces can store a given Mapping setup (for an Actor the names of the joint objects, for a Face the names of the PoseMorphs). When pressing the button "Save Preset..." one gets asked for a name for the preset and that's it. Via the "Presets..." button, a preset can be applied, renamed or deleted. So if you spent the effort of correcting a complete mapping table (maybe because the rig objects are not named in English and therefore auto detection failed completely), it's maybe a good idea to save the result as a preset for later use.
 
 
 ### Info Tab
 
   <img src="https://user-images.githubusercontent.com/73877880/98611895-2fd7c800-22f3-11eb-89db-d74e94fc2273.png"/>
 
-The Info tab just displays some meta data about the configured actor, prop or face. Most interesting probably its name and color. This information can be faciliated for example by use of Xpresso in order to create automatic labels for characters or to influence material parameters with the color.
+The Info tab just displays some meta data about the configured actor, prop or face. Most interesting probably its name and color. This information can be facilitated for example by use of Xpresso in order to create automatic labels for characters or to influence material parameters with the color.
 
 ---
 
@@ -563,7 +564,7 @@ Instead of directly driving a custom character with a Rokoko Tag as described ab
 
 - Now set up your a custom character and create a Character Definition tag as described in [Cinema 4D's documentation](https://help.maxon.net/r23/en-us/#html/TCHARACTERDEF.html).
 
-- Finally also create a [Character Solver tag](https://help.maxon.net/r23/en-us/#html/TCHARACTERSOLVER.html%3FTocPath%3DCharacter%2520Menu%7CMotion%2520Retargeting%7CMotion%2520Solver%2520Tag%7C_____0) and drag in the two Character Definition tags (the one from Newton as Source and tthe one just created as Target)
+- Finally also create a [Character Solver tag](https://help.maxon.net/r23/en-us/#html/TCHARACTERSOLVER.html%3FTocPath%3DCharacter%2520Menu%7CMotion%2520Retargeting%7CMotion%2520Solver%2520Tag%7C_____0) and drag in the two Character Definition tags (the one from Newton as Source and the one just created as Target)
 
 - Done!
 
@@ -576,6 +577,29 @@ In Cinema 4D's preferences there's also a page for Rokoko Studio Live. Currently
 
 
 ## Changelog
+
+#### 1.3.20250911
+Changes in release archive:
+- Provide new LZ4 modules for Windows to support C4D versions from R23 up to 2026 (and hopefully above).
+- Removed Linux version of LZ4 module for C4D R23. It had ever been used, anyway.
+
+Fixes/Improvements in Rokoko Studio Live main dialog:
+- In some C4D versions "Unassigned to Live" was not working, due to the way the plugin tried to set an internal parameter.
+- "Unassigned to Live" button did not properly update the UI. So, while the tags were indeed assigned to the live stream, they still showed as unassigned in UI.
+- Dialog was updated more often than intended, if Player was played only every other frame.
+- Title of "Sel" column in group "Tags" was cut off in later versions of C4D.
+- "Start Player" button now stays disabled, if there are no Rokoko tags in the current project.
+
+Fixes/Improvements in "Save Recording..." dialog:
+- Under certain conditions "Last Frame" slider was set one frame too high, causing baking to error out on the last frame. Actual bake was still successful, but success message never appeared.
+- Under certain conditions Baking could fail (out-of-bounds access).
+- Parameter "Timing: By Frame" was completely broken, unfortunately.
+- Parameters "Length: Extend Project's End Time" and "Advance Current Frame" did not extend/advance far enough (actually only half the way) since Rokoko Studio 2.
+- Fixed/Improved: Documentation stated, if checkbox "Create New Take" was off, then it would bake into the currently active Take. Instead, though, it baked into the Main Take in this case. The checkbox got replaced with a dropdown offering three options, now: "Create New Take", "Use Active Take" and "Use Main Take"
+
+Under the hood fixes:
+- Rokoko Studio Live for Cinema 4D does no longer print a deprecation warning to the Python Console in C4D 2024+. These messages did not have any functional consequences.
+- "Connect" no longer fails with an exception, if the socket is already in use (e.g. other C4D instance with Rokoko Studio Live for Cinema 4D plugin), but instead gracefully shows an error requester, stating it can not connect.
 
 #### 1.1.20201127
 Changes:
